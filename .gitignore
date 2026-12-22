@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+# Taken from the Matinee repo by scripts/content.mjs
+src/matinee/
+src/matinee.new/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

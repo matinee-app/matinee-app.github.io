@@ -1,0 +1,142 @@
+---
+import Facts from "@/components/Facts.astro";
+import Figure from "@/components/Figure.astro";
+import Ticket from "@/components/Ticket.astro";
+import Base from "@/layouts/Base.astro";
+import { ALSO, app, BEFORE, SUMMARY } from "@/site";
+import home from "@/matinee/docs/screenshots/home.png";
+import keyboard from "@/matinee/docs/screenshots/keyboard.png";
+import library from "@/matinee/docs/screenshots/library.png";
+import player from "@/matinee/docs/screenshots/player.png";
+
+const h2 = "heading text-[clamp(2.5rem,4.6vw,4rem)]";
+const section = "wrap pt-28 max-md:pt-20";
+---
+
+<Base
+  title="Matinee: a free Jellyfin player for Windows"
+  description={SUMMARY}
+  data={app(
+    Astro.site!,
+    [home, player, library, keyboard].map(({ src }) => src),
+  )}
+>
+  <div class="wrap">
+    <Ticket />
+  </div>
+
+  <section class={section}>
+    <h2 class={h2}>Home</h2>
+    <Figure
+      src={home}
+      alt="Matinee's Home page, with Next Up, Continue Watching and Recently added"
+      caption="You can reorder the rows on Home, or hide them."
+      notes={[
+        { x: 44, y: 7, text: "The next episode of each show you're watching." },
+        {
+          x: 44,
+          y: 46.5,
+          text: "What you left halfway, here or in another Jellyfin app.",
+        },
+        { x: 15.5, y: 32.5, text: "Your libraries, in the order you like." },
+        {
+          x: 15.5,
+          y: 74.5,
+          text: "Your profile. Everyone on the PC gets their own servers, settings and Home.",
+        },
+      ]}
+    />
+  </section>
+
+  <section class="film mt-28 bg-[#0b0c0f] py-18 text-[#eceef2] max-md:mt-20 max-md:py-12">
+    <div class="wrap">
+      <h2 class={h2}>The player</h2>
+      <p class="mt-4 max-w-[36em]">
+        Playback is mpv, with hardware decoding and its own renderer, so picture
+        quality and HDR are as good as plain mpv. Your server only has to send
+        the file.
+      </p>
+      <Figure
+        wide
+        src={player}
+        alt="The player, paused, with its controls and a preview above the seek bar"
+        caption="The film is <em>Sol Levante</em>."
+        notes={[
+          {
+            x: 46.5,
+            y: 70,
+            text: "Where you're about to land, even when the server has no previews.",
+          },
+          { x: 77.9, y: 89, text: "Speed, from half to double." },
+          {
+            x: 81.7,
+            y: 89,
+            text: "Night mode evens out loud and quiet passages.",
+          },
+          {
+            x: 93.9,
+            y: 14.5,
+            text: "What's playing, down to the codec and dropped frames.",
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class={section}>
+    <h2 class={h2}>A library</h2>
+    <Figure
+      src={library}
+      alt="A movie library in the light theme, as a grid of posters"
+      caption="The light theme. Matinee follows Windows until you choose."
+      notes={[
+        {
+          x: 21.6,
+          y: 5.5,
+          text: "Random pick opens one title, for when you can't decide.",
+        },
+        { x: 94, y: 5.5, text: "Filter by genre, year and rating." },
+        { x: 98.3, y: 26.5, text: "Jump to a letter." },
+        {
+          x: 16.2,
+          y: 16.2,
+          text: "Watched marks and resume points are shared with Jellyfin.",
+        },
+      ]}
+    />
+  </section>
+
+  <section class={section}>
+    <h2 class={h2}>From the sofa</h2>
+    <Figure
+      src={keyboard}
+      alt="Search, with a keyboard on the screen for a gamepad"
+      caption="All of Matinee works with a gamepad, and just as well with a mouse or a keyboard."
+      notes={[
+        {
+          x: 52.8,
+          y: 10,
+          text: "Search looks through movies, shows, episodes and people.",
+        },
+        { x: 35.4, y: 38, text: "Results show up as you type." },
+        { x: 26.8, y: 95, text: "What each button does." },
+      ]}
+    />
+  </section>
+
+  <Facts title="Also" facts={ALSO} />
+  <Facts title="Before you install" id="install" facts={BEFORE} />
+</Base>
+
+<style>
+  .film {
+    --rule: #3a3f49;
+    --quiet: #9aa0ab;
+    --link: #f0b44c;
+  }
+  @media (prefers-color-scheme: dark) {
+    .film {
+      background: #000;
+    }
+  }
+</style>

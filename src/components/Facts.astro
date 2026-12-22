@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  facts: [name: string, text: string][];
+}
+const { title, id, facts } = Astro.props;
+---
+
+<section
+  id={id}
+  class="wrap grid gap-x-10 gap-y-5 pt-28 max-md:pt-20 md:grid-cols-[5fr_8fr]"
+>
+  <h2 class="heading text-[clamp(2.5rem,4.6vw,4rem)]">{title}</h2>
+  <dl class="border-t-[3px]">
+    {facts.map(([name, text]) => (
+      <div class="border-rule grid gap-x-6 border-b py-3 md:grid-cols-[2fr_5fr]">
+        <dt class="font-semibold">{name}</dt>
+        <dd>{text}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

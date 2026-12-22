@@ -1,0 +1,13 @@
+---
+import Text from "@/layouts/Text.astro";
+import { Content, getHeadings } from "@/matinee/docs/guide.md";
+const contents = getHeadings().filter(({ depth }) => depth === 2);
+---
+
+<Text
+  title="Matinee guide: features, keyboard shortcuts and gamepad buttons"
+  description="Everything the Matinee player for Jellyfin does on Windows, with every keyboard shortcut and gamepad button, and how updates work."
+  contents={contents}
+>
+  <Content />
+</Text>

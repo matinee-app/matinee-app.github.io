@@ -1,0 +1,23 @@
+---
+import Text from "@/layouts/Text.astro";
+import { Content } from "@/matinee/PRIVACY.md";
+---
+
+<Text
+  title="Matinee privacy: what it sends and what it keeps"
+  description="Matinee talks to your Jellyfin server, and to GitHub for updates. No analytics, no crash reports and no Matinee account."
+>
+  <Content />
+  <h2 id="this-site">This site</h2>
+  <p>
+    No cookies, no analytics, no scripts, and nothing loaded from other sites.
+  </p>
+  <p>
+    GitHub hosts it, so GitHub sees the IP address of everyone who visits. See
+    the{" "}
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+      GitHub privacy statement
+    </a>
+    .
+  </p>
+</Text>

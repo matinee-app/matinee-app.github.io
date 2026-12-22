@@ -1,0 +1,20 @@
+---
+import Text from "@/layouts/Text.astro";
+import license from "@/matinee/LICENSE?raw";
+import { Content } from "@/matinee/THIRD-PARTY-NOTICES.md";
+---
+
+<Text
+  title="Matinee license: GPL-3.0-or-later and third-party notices"
+  description="Matinee is free software under the GNU GPL, version 3 or later. The full license, and notices for the software it includes."
+>
+  <h1>License</h1>
+  <p>
+    Copyright (c) 2026 Mate Farkas. Matinee is free software, under the GNU
+    General Public License, version 3 or later. The <a href="#gpl">full text</a>{" "}
+    is below the notices for the software it includes.
+  </p>
+  <Content />
+  <h2 id="gpl">GNU General Public License</h2>
+  <pre>{license}</pre>
+</Text>

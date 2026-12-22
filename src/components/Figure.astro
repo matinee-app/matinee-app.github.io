@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  /** What each letter points at, and where it sits: per cent from the picture's left and top. Check them after a new
+   * screenshot. */
+  notes: { x: number; y: number; text: string }[];
+  /** The picture at full width, with the notes below it. */
+  wide?: boolean;
+}
+
+const { src, alt, caption, notes, wide = false } = Astro.props;
+const letter = (i: number) => String.fromCharCode(65 + i);
+---
+
+<figure class:list={["fig", { wide }]}>
+  <div class="shot">
+    <Image
+      src={src}
+      alt={alt}
+      widths={[480, 800, 1312]}
+      sizes={
+        wide
+          ? "(max-width: 1440px) 95vw, 1376px"
+          : "(max-width: 1000px) 95vw, 1036px"
+      }
+      loading="lazy"
+    />
+    {notes.map(({ x, y }, i) => (
+      <span class="k" style={`left:${x}%;top:${y}%`} aria-hidden="true">
+        {letter(i)}
+      </span>
+    ))}
+  </div>
+  <figcaption>
+    <p class="text-quiet mb-4 text-[0.9rem]" set:html={caption} />
+    <ol>
+      {notes.map(({ text }, i) => (
+        <li>
+          <span class="k">{letter(i)}</span>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .fig {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+  }
+  .shot {
+    position: relative;
+    align-self: start;
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+  }
+  .k {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid transparent; /* seen in Windows' high contrast */
+    border-radius: 50%;
+    background: var(--color-ticket);
+    color: var(--color-print);
+    font: 700 19px/1 var(--font-barlow);
+  }
+  .shot .k {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 3px var(--color-print);
+  }
+  ol {
+    border-top: 3px solid;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .wide {
+    display: block;
+  }
+  .wide figcaption {
+    margin-top: 16px;
+  }
+  .wide ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 32px;
+    border: 0;
+  }
+  .wide li {
+    border-bottom: 0;
+    border-top: 3px solid;
+  }
+  @media (max-width: 1000px) {
+    .fig {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .fig ol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 32px;
+      border: 0;
+    }
+    .fig li {
+      border-bottom: 0;
+      border-top: 1px solid var(--rule);
+    }
+  }
+  @media (max-width: 800px) {
+    .fig ol {
+      grid-template-columns: 1fr;
+    }
+    .shot .k {
+      width: 20px;
+      height: 20px;
+      font-size: 13px;
+      box-shadow: 0 0 0 2px var(--color-print);
+    }
+  }
+</style>

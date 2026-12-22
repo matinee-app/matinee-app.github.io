@@ -1,0 +1,113 @@
+---
+// The long texts: one column to read, with the contents beside it when there are any.
+import Base from "@/layouts/Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  contents?: { slug: string; text: string }[];
+}
+const { title, description, contents = [] } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div
+    class:list={[
+      "wrap pt-10",
+      contents.length > 0 &&
+        "lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16",
+    ]}
+  >
+    {contents.length > 0 && (
+      <nav
+        aria-label="On this page"
+        class="self-start text-base max-lg:mb-8 lg:sticky lg:top-8 lg:pt-3"
+      >
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 lg:block lg:space-y-2">
+          {contents.map(({ slug, text }) => (
+            <li>
+              <a class="max-lg:underline" href={`#${slug}`}>
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <article class="text">
+      <slot />
+    </article>
+  </div>
+</Base>
+
+<style is:global>
+  .text {
+    max-width: 46rem;
+    overflow-wrap: break-word;
+  }
+  .text :is(h1, h2) {
+    font-family: var(--font-barlow);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .text h1 {
+    font-size: clamp(3rem, 6vw, 4.6rem);
+    margin-bottom: 1.5rem;
+  }
+  .text h2 {
+    font-size: 2.3rem;
+    margin: 3.5rem 0 1rem;
+    scroll-margin-top: 1rem;
+  }
+  .text h3 {
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin: 1.8rem 0 0.5rem;
+  }
+  .text :is(p, ul, ol, table, pre) {
+    margin-bottom: 1rem;
+  }
+  .text ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .text ul ul {
+    margin: 0.4rem 0 0;
+    list-style: "–  ";
+  }
+  .text li {
+    margin-bottom: 0.45rem;
+  }
+  .text a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .text code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.88em;
+  }
+  .text td code {
+    overflow-wrap: anywhere;
+  }
+  .text pre {
+    font:
+      0.8rem/1.5 ui-monospace,
+      Consolas,
+      monospace;
+    white-space: pre-wrap;
+  }
+  .text table {
+    display: block;
+    overflow-x: auto;
+    border-top: 3px solid;
+    font-size: 1rem;
+  }
+  .text :is(th, td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 1.5rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    min-width: 7rem;
+  }
+</style>

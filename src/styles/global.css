@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Matinee's own colours (src/Matinee.App/Theme/Colors.axaml), and the amber of its ticket. */
+:root {
+  --page: #f3f4f7;
+  --ink: #15181e;
+  --quiet: #575e6b;
+  --rule: #b9bfca;
+  --link: #8a5600;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f1115;
+    --ink: #eceef2;
+    --quiet: #9aa0ab;
+    --rule: #3a3f49;
+    --link: #f0b44c;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  --color-ticket: #f2b54c;
+  --color-print: #16171d;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--font-barlow);
+}
+
+@layer base {
+  html {
+    @apply bg-page text-ink;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 800px) {
+    html {
+      font-size: 1.0625rem;
+    }
+  }
+  a:hover {
+    text-decoration-line: underline;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+  }
+}
+
+@utility heading {
+  font-family: var(--font-barlow);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+@utility wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}

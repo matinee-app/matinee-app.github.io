@@ -1,0 +1,117 @@
+---
+import { DOWNLOAD, SIZE, VERSION } from "@/site";
+---
+
+<div class="ticket bg-ticket text-print">
+  <div class="main">
+    <h1 class="heading">A calm, fast player for your own media server</h1>
+    <p>
+      For Jellyfin, on Windows 10 and 11. It plays the original file and never
+      asks your server to transcode.
+    </p>
+  </div>
+  <a class="stub" href={DOWNLOAD}>
+    <span class="go heading">Download for Windows</span>
+    <span class="facts">
+      <span>Version</span>
+      <b>{VERSION}</b>
+      <span>Size</span>
+      <b>{SIZE}</b>
+      <span>Price</span>
+      <b>Free, open source</b>
+      <span>Needs</span>
+      <b>Jellyfin 10.10 or newer</b>
+    </span>
+  </a>
+</div>
+
+<style>
+  .ticket {
+    --tear: 71%;
+    display: grid;
+    grid-template-columns: var(--tear) 1fr;
+    min-height: 560px;
+    border: 1px solid transparent; /* seen in Windows' high contrast */
+    border-radius: 26px;
+    mask:
+      radial-gradient(circle 30px at 0 50%, #0000 98%, #000),
+      radial-gradient(circle 30px at 100% 50%, #0000 98%, #000),
+      radial-gradient(circle 18px at var(--tear) 0, #0000 98%, #000),
+      radial-gradient(circle 18px at var(--tear) 100%, #0000 98%, #000);
+    mask-composite: intersect;
+  }
+  .main {
+    padding: 48px 40px 42px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  h1 {
+    font-size: clamp(3.3rem, 9vw, 8.4rem);
+    line-height: 0.88;
+    text-wrap: balance;
+  }
+  p {
+    font-size: 1.25rem;
+    max-width: 33em;
+  }
+  .stub {
+    border-left: 5px dotted;
+    gap: 16px;
+    padding: 48px 48px 42px 38px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .stub:hover .go {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+  }
+  .stub:focus-visible {
+    outline: 4px solid #16171d;
+    outline-offset: -16px;
+  }
+  .go {
+    font-size: clamp(2.7rem, 4.8vw, 4.4rem);
+  }
+  .facts {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 18px;
+    font-size: 1rem;
+  }
+  b {
+    font-weight: 600;
+  }
+  @media (max-width: 800px) {
+    .ticket {
+      --stub: 290px;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr var(--stub);
+      min-height: 0;
+      mask:
+        radial-gradient(
+          circle 16px at 0 calc(100% - var(--stub)),
+          #0000 98%,
+          #000
+        ),
+        radial-gradient(
+          circle 16px at 100% calc(100% - var(--stub)),
+          #0000 98%,
+          #000
+        );
+      mask-composite: intersect;
+    }
+    .main {
+      padding: 32px 24px;
+    }
+    .stub {
+      border-left: 0;
+      border-top: 5px dotted;
+      padding: 26px 24px;
+    }
+  }
+</style>
