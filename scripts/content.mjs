@@ -3,6 +3,7 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
+import { download } from "./download.mjs";
 import { forSite } from "./texts.mjs";
 
 const TEXTS = [
@@ -19,26 +20,17 @@ const SHADOW = 48; // pixels around the window in each screenshot (build/screens
 const OUT = "src/matinee";
 const { MATINEE_DIR, MATINEE_REF, GITHUB_TOKEN } = process.env;
 
-async function get(url, headers = {}) {
-  const reply = await fetch(url, {
-    headers,
-    signal: AbortSignal.timeout(60_000),
-  });
-  if (!reply.ok) throw new Error(`${url}: ${reply.status} ${reply.statusText}`);
-  return reply;
-}
-
 async function latestRelease() {
   const headers = {
     "User-Agent": "matinee-site",
     ...(GITHUB_TOKEN && { Authorization: `Bearer ${GITHUB_TOKEN}` }),
   };
-  const release = await (
-    await get(
+  const release = JSON.parse(
+    await download(
       "https://api.github.com/repos/matinee-app/matinee/releases/latest",
       headers,
-    )
-  ).json();
+    ),
+  );
   const setup = release.assets.find((asset) =>
     asset.name.endsWith("-setup.exe"),
   );
@@ -54,12 +46,8 @@ async function latestRelease() {
 async function read(file, ref) {
   const bytes = MATINEE_DIR
     ? await readFile(join(MATINEE_DIR, file))
-    : Buffer.from(
-        await (
-          await get(
-            `https://raw.githubusercontent.com/matinee-app/matinee/${ref}/${file}`,
-          )
-        ).arrayBuffer(),
+    : await download(
+        `https://raw.githubusercontent.com/matinee-app/matinee/${ref}/${file}`,
       );
   if (!bytes.toString("latin1").trim()) throw new Error(`${file} is empty`);
   return bytes;
