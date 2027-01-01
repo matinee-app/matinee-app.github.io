@@ -36,6 +36,13 @@ const nav = [
     ) : (
       <link rel="canonical" href={url} />
     )}
+    {/* Shows Google Search Console whose site this is. It looks again now and then, so the tag stays. */}
+    {path === "/" && (
+      <meta
+        name="google-site-verification"
+        content="x6MEQZ2hIbpSu1CzdyiBswn2NhP_4ufAKHs1-pVLnAM"
+      />
+    )}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
